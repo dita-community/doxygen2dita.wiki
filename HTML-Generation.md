@@ -7,4 +7,6 @@ Producing Doxygen-style HTML requires two main extensions:
 - A custom CSS style sheet that emulates (or simply copies) the Doxygen CSS styling.
 - Custom XSLT code to translate the elements with Doxygen-specific @outputclass values into the appropriate HTML structures, e.g., tables, divs, and spans with the @class values expected by the CSS styling.
 
-The 
+The org.dita-community.doxygen.html plugin provides the CSS and XHTML extensions.
+
+**TODO**: Implement these things.
