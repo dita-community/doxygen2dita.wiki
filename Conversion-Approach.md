@@ -65,3 +65,23 @@ This mode sets up the navigation organization of the topics, matching the Doxyge
 
 The Doxygen XML consists of "compound" elements, representing compound constructs such as files, data structures, and classes. Each compound element as a @kind value that indicates what kind of thing it is. The XSLT variable $compoundKindsToUse defines the set of kinds to use to generate the top-level topics: page, file, and struct.
 
+Within the index.xml, every compound element with a kind listed in the compoundKindsToUse variable results in a topicref. 
+
+In addition, any memberdef that points to a member with a non-empty detaileddescription also needs to generate a topicref (NOTE: The details of how these member-specific topicrefs should be organized is to be determined.)
+
+### Mode generateTopics
+
+The generateTopics mode is implemented in the module generateTopics.xsl
+
+The index.xml file is processed in the mode generateTopics.
+
+For each compound element, the reference is resolved to the referenced Doxygen XML document ($sourceDoc). The body content of the document is generated into a variable ($sourceDocBodyText). If the $sourceDocBodyText variable is not empty (that is, an empty string or only whitespace) then a topic is generated for the compound.
+
+*TODO:* Also generate separate nested topics for each member of the compound for which detaileddescription is not empty.
+
+The topic for a compound is composed of either simple descriptions of members that do not have a detailed description or summaries of members with detailed descriptions with a link to the full topic for the member.
+
+There is of course complexity in mapping the Doxygen XML for a given member to DITA but for the most part it follows the same pattern.
+
+In order to maintain the semantics from the Doxygen XML without creating a new DITA specialization specifically for Docxygen output (which would be useful but is currently out of scope for this project), the code makes heavy use of @outputclass on generic elements (p, section, sectiondiv, etc.). 
+
