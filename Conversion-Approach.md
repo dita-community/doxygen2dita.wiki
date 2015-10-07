@@ -19,13 +19,26 @@ The top-level XSLT file is doxygen2dita.xsl, which is a shell that then imports 
 
 The direct output of the XSLT is the root DITA map, which will have references to all the generated topics (and submaps, if any). The topics are generated in specific modes using xsl:result-document.
 
-### Key Definition Generation
+The Doxygen XML is processed in three modes:
+
+- generateKeyDefinitions: Currently doesn't actually do anything but reflects the normal pattern for map generation, so acts as a placeholder for functionality that may be needed at some point.
+- generateTopicrefs: Generates topicrefs within the main map for each of the generated topics. Implemented in generateTopicrefs.xsl
+- generateTopics: Generates the topics from the Doxygen XML. Most of the data processing happens here.
+
+### Mode generateKeyDefinitions
 
 The generated DITA uses keys and key references for all cross references. 
 
-The code has a "generateKeyDefinitions" mode but currently it doesn't do anything--it's a placeholder for later generation of keys as needed.
+The "generateKeyDefinitions" mode currently doesn't do anything--it's a placeholder for later generation of keys as needed.
 
-All the topicrefs that refer to topics are given keys that correspond to the ID or filename of the Doxygen construct the topic reflects. Because Doxygen generates unique IDs and filenames for all the things, it makes it easy to use those IDs as DITA keys (which need to be globally unique within the scope of the root map).
+All the topicrefs that refer to topics are given keys that correspond to the ID or filename of the Doxygen construct the topic reflects, but that is part of the generateTopicrefs mode process. Because Doxygen generates unique IDs and filenames for all the things, it makes it easy to use those IDs as DITA keys (which need to be globally unique within the scope of the root map).
 
-### Topic Generation
+### Mode generateTopicrefs
+
+This mode walks the Doxygen XML and generates a topicref for each Doxygen construct that will result in a topic. 
+
+This mode sets up the navigation organization of the topics, matching the Doxygen-generated HTML organization. 
+
+The Doxygen XML consists of "compound" elements, representing compound constructs such as files, data structures, and classes. Each compound element as a @kind value that indicates what kind of thing it is. The XSLT variable $compoundKindsToUse defines the set of kinds to use to generate the top-level topics: page, file, and struct.
+
 
