@@ -25,6 +25,30 @@ The Doxygen XML is processed in three modes:
 - generateTopicrefs: Generates topicrefs within the main map for each of the generated topics. Implemented in generateTopicrefs.xsl
 - generateTopics: Generates the topics from the Doxygen XML. Most of the data processing happens here.
 
+### The Doxygen XML
+
+The index.xml file consists of a set of compound elements, representing the top-level constructs in the code being documented. 
+
+Each compound element contains references to any member components that contribute to the compound object (e.g., methods of a class, members of a data structure, or includes referenced from a file). 
+
+Each compound and member element is a reference to a separate file via the @refid attribute. The value of the @refid attribute is the filename of the target file without an extension, e.g. refid="unionovr_d3_d11_texture" points to the file "unionovr_d3_d11_texture.xml".
+
+Note that the order compounds occur in the index.xml file is not necessarily the order they should occur in the result DITA map.
+
+Each of the other files contains a single compounddef element, which defines a single compound construct of a specific kind (as indicated by the @kind) attribute. Each different kind requires different processing to generate the output but in general each compounddef results in top-level topic (meaning a topic that is the root of its containing XML document) and a corresponding topicref in the generated DITA map.
+
+Each compounddef contains some number of memberdef elements, which define each of the distinct members. 
+
+The compounddef will have a compoundname, which serves as the title of the generated topic and possibly as a label or navigation title in other contexts.
+
+Each memberdef will have children of various types depending on the @kind value. In general the components of each memberdef are pretty obvious as to what they are.
+
+Every memberdef should have a briefdescription element (although in some cases it may be empty).
+
+In addition, any memberdef may have a separate detaileddescription. 
+
+As a general rule, any member that does *not* have a detaileddescription will not result in a standalone topic, but members that *do* have non-empty detaileddescription elements need to result in separate standalone topics, in addition to topics nested within the topic for the compounddef that contains them.
+
 ### Mode generateKeyDefinitions
 
 The generated DITA uses keys and key references for all cross references. 
@@ -40,5 +64,4 @@ This mode walks the Doxygen XML and generates a topicref for each Doxygen constr
 This mode sets up the navigation organization of the topics, matching the Doxygen-generated HTML organization. 
 
 The Doxygen XML consists of "compound" elements, representing compound constructs such as files, data structures, and classes. Each compound element as a @kind value that indicates what kind of thing it is. The XSLT variable $compoundKindsToUse defines the set of kinds to use to generate the top-level topics: page, file, and struct.
-
 
