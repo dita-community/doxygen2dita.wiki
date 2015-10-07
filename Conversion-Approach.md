@@ -13,3 +13,12 @@ The input to the DITA generation process is the raw Doxygen XML output produced 
 
 ## Processing The Doxygen XML 
 
+The input to the transform is the top-level index.xml file, which then has pointers to all the other files. 
+
+The top-level XSLT file is doxygen2dita.xsl, which is a shell that then imports the real main file, doxygen2ditaImpl.xsl. (This organization enables making the code extensible via Open Toolkit plugins by adding a OT extension point to the top-level shell XSLT or by creating a different shell that includes additional custom modules.)
+
+The direct output of the XSLT is the root DITA map, which will have references to all the generated topics (and submaps, if any). The topics are generated in specific modes using xsl:result-document.
+
+### Key Definition Generation
+
+The generated DITA uses keys and key references for all cross references. 
