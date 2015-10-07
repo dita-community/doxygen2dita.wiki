@@ -85,3 +85,12 @@ There is of course complexity in mapping the Doxygen XML for a given member to D
 
 In order to maintain the semantics from the Doxygen XML without creating a new DITA specialization specifically for Docxygen output (which would be useful but is currently out of scope for this project), the code makes heavy use of @outputclass on generic elements (p, section, sectiondiv, etc.). 
 
+The general output pattern is:
+
+- Elements that are direct children of the topic body and have titles become section elements.
+- Elements within sections become sectiondiv elements
+- Elements that should be paragraphs become p elements
+- Elements that correspond to existing DITA list types become lists
+- Inline elements map to either the corresponding highlight type or to ph with @outputclass
+
+The markup tries to preserve the structure and organization of the Doxygen XML as much as possible, rather than trying, for example, to map things to tables where the HTML presentation is a table. The intent is to preserve the original Doxygen structure and semantics as much as possible to keep presentation options as open as possible.
