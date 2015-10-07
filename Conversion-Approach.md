@@ -22,3 +22,10 @@ The direct output of the XSLT is the root DITA map, which will have references t
 ### Key Definition Generation
 
 The generated DITA uses keys and key references for all cross references. 
+
+The code has a "generateKeyDefinitions" mode but currently it doesn't do anything--it's a placeholder for later generation of keys as needed.
+
+All the topicrefs that refer to topics are given keys that correspond to the ID or filename of the Doxygen construct the topic reflects. Because Doxygen generates unique IDs and filenames for all the things, it makes it easy to use those IDs as DITA keys (which need to be globally unique within the scope of the root map).
+
+### Topic Generation
+
